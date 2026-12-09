@@ -1,63 +1,105 @@
-// src/components/Hero.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
+
+const proofMetrics = [
+  'Promoted Intern → Full-Stack Dev @ Next Codify',
+  'UI/UX Design Systems @ Yaqoob Group',
+
+];
 
 const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center bg-[#181a1b] px-6 pt-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <p className="text-blue-700 font-bold tracking-widest uppercase mb-4 text-sm">
-            Available for Projects
-          </p>
-          
-          <h1 className="text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6">
-            I'm <span className="text-blue-700">Saim Khan.</span> <br />
-            Full-Stack Developer.
-          </h1>
+    <section
+      id="top"
+      className="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-hairline transition-colors duration-150"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.63fr)_minmax(0,1fr)] gap-10 lg:gap-12 lg:items-stretch">
+          {/* Left Column (62% — Work-First Focus) */}
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent font-medium mb-4">
+              FULL-STACK DEVELOPER (LARAVEL &amp; REACT) &bull; UI/UX DESIGNER
+            </p>
 
-          <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-lg leading-relaxed">
-            I build high-end web applications with <span className="text-white font-semibold underline decoration-blue-700">Laravel</span> and <span className="text-white font-semibold underline decoration-cyan-400">React</span>. Specialized in creating seamless digital experiences.
-          </p>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.12] text-ink mb-6 max-w-2xl">
+              I build scalable web applications—from database architecture to clean user
+              interfaces.
+            </h1>
 
-          <div className="flex flex-wrap gap-4">
-            <a href="#projects" className="px-8 py-4 bg-blue-700 text-white font-bold rounded-2xl hover:bg-blue-600 transition-all shadow-xl hover:-translate-y-1">
-              View Projects
-            </a>
-            <a href="#contact" className="px-8 py-4 bg-transparent text-white font-bold rounded-2xl border-2 border-gray-600 hover:border-white hover:bg-gray-800 transition-all">
-              Contact Me
-            </a>
-          </div>
-        </motion.div>
+            <p className="text-base sm:text-lg text-slate leading-relaxed max-w-2xl mb-7">
+              Product-focused developer with hands-on software house experience shipping
+              multi-tenant Laravel backends, React &amp; Inertia SPAs, secure REST APIs,
+              and production Figma design systems.
+            </p>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex justify-center"
-        >
-          {/* Opacity reduced for dark mode to prevent blinding glare */}
-          <div className="absolute -top-10 -right-10 w-32 h-32 bg-blue-700 rounded-full blur-3xl opacity-20"></div>
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-cyan-500 rounded-full blur-3xl opacity-20"></div>
-          
-          <div className="relative z-10 group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-700 to-cyan-400 rounded-[2rem] rotate-6 group-hover:rotate-3 transition-transform duration-500 -z-10 shadow-2xl"></div>
-            
-            <div className="w-72 h-72 md:w-[400px] md:h-[450px] bg-gray-800 rounded-[2rem] overflow-hidden border-4 border-gray-700 shadow-2xl">
-              <img 
-                src="/my-photo.jpg" 
-                alt="Saim Ali Khan" 
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              />
+            {/* 3 Compact Work Proof Metrics */}
+            <ul
+              className="flex flex-wrap gap-2 mb-8"
+              aria-label="Production experience highlights"
+            >
+              {proofMetrics.map((metric) => (
+                <li
+                  key={metric}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface border border-hairline font-mono text-[11px] text-ink transition-colors duration-150"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                  <span>{metric}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-cta-bg text-cta-text text-sm font-semibold hover:bg-cta-hover-bg hover:text-cta-hover-text transition-colors duration-150"
+              >
+                <span>Explore Selected Work</span>
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center px-5 py-2.5 rounded-md bg-surface border border-input-border hover:border-hairline-hover text-ink text-sm font-medium transition-colors duration-150"
+              >
+                Start a Conversation
+              </a>
             </div>
           </div>
-        </motion.div>
 
+          {/* Right Column (38% — Editorial Portrait Card matched to left column height) */}
+          <aside aria-label="Portrait and engineering focus" className="flex flex-col">
+            <div className="flex-1 flex flex-col rounded-xl bg-surface border border-hairline hover:border-hairline-hover transition-colors duration-150 p-3">
+              <div className="relative rounded-lg overflow-hidden border border-hairline bg-nested aspect-[4/4.2] lg:aspect-auto lg:flex-1 lg:min-h-0">
+                <img
+                  src="/my-photo.jpg"
+                  alt="Saim Ali Khan — Full-Stack Developer and UI/UX Designer"
+                  className="w-full h-full lg:absolute lg:inset-0 object-cover object-top"
+                />
+              </div>
+
+              <div className="shrink-0 mt-2.5 rounded-lg bg-nested border border-hairline divide-y divide-hairline font-mono text-[11px] leading-snug">
+                <div className="px-3 py-2 text-ink flex items-center justify-between gap-2">
+                  <span>Focus: Multi-Tenant SaaS, REST APIs &amp; Design Systems</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                </div>
+                <div className="px-3 py-2 text-slate">
+                  Core Stack: Laravel &bull; React.js &bull; Vue &bull; Inertia &bull; MySQL &bull; Figma
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );
